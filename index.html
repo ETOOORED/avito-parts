@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1117">
+<meta property="og:title" content="Комплектующие с Авито — подбор">
+<meta property="og:description" content="Видеокарты, процессоры, память и накопители: цены, надёжность продавца и прямые ссылки">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1117'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='26' font-weight='bold' fill='%235aa9ff'%3EPK%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Комплектующие с Авито — подбор</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0e1117; --panel:#151a23; --card:#181e29; --line:#242c3b;
+  --txt:#e8edf6; --dim:#8a96aa; --accent:#5aa9ff;
+  --green:#3ddc97; --yellow:#f2c94c; --red:#ff6b6b;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;padding:18px 20px 70px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 14px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.sub b{color:var(--txt)}
+a{color:var(--accent)}
+
+/* toolbar */
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+.toolbar-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.filters-toggle{display:none}
+.filters-toggle.active{border-color:#2f5d8f;color:#cfe4ff}
+.toolbar input[type=search],.toolbar select,.toolbar input[type=number]{
+  background:#0d1119;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font:inherit;outline:none}
+.toolbar input[type=search]{flex:1 1 260px;min-width:180px}
+.toolbar select{padding-right:6px}
+.toolbar input[type=number]{width:96px}
+.toolbar .chk{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;user-select:none;cursor:pointer}
+.toolbar .chk input{accent-color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.btn{background:#0d1119;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 12px}
+.btn:hover{border-color:#3a465c}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#05121f;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 12px;font-size:14px}
+.tab:hover{color:var(--txt);border-color:#3a465c}
+.tab.active{background:#1d2a3d;border-color:#2f5d8f;color:#cfe4ff}
+.tab .cnt{display:inline-block;min-width:18px;text-align:center;background:#0d1119;border-radius:999px;padding:0 6px;font-size:12px;margin-left:4px;color:var(--dim)}
+.tab.active .cnt{color:#9cc7ff}
+
+/* cards */
+.list{display:flex;flex-direction:column;gap:8px}
+.card{display:grid;grid-template-columns:1fr 210px;gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px}
+.card.warn{border-left-color:var(--yellow)}
+.card.reject{border-left-color:var(--red);opacity:.72}
+.card.dead{border-left-color:#5b6474;opacity:.5}
+.card.dead .price{text-decoration:line-through}
+.tag{display:inline-block;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:#96a1b3;border:1px solid #3a4354;border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:3px}
+.card-main{min-width:0}
+.cat{display:inline-block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.model{font-weight:600;font-size:16px}
+.note{color:var(--dim);font-size:13px;margin-top:5px}
+.meta{color:var(--dim);font-size:13px;margin-top:5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.badge{font-size:11px;border-radius:5px;padding:1px 6px;border:1px solid #2c3a4f;color:#9fb2c9;cursor:help}
+.badge.AG{border-color:#2f6b4f;color:#7fe0b1}
+.badge.NP{border-color:#5a4a1f;color:#f0d184}
+.badge.DP{border-color:#3b4b78;color:#a8bdf5}
+.side{display:flex;flex-direction:column;gap:6px;align-items:flex-end;justify-content:center;text-align:right}
+.price{font-size:18px;font-weight:700;letter-spacing:.2px}
+.date{font-size:12px;color:var(--dim)}
+.trust{display:flex;align-items:center;gap:8px;margin-top:2px}
+.meter{width:96px;height:6px;border-radius:99px;background:#0b0f16;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.meter i.mid{background:var(--yellow)}
+.meter i.low{background:var(--red)}
+.trust b{font-size:13px;min-width:22px}
+.open{display:inline-block;margin-top:4px;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--accent);background:#0d1119}
+.open:hover{border-color:#3a6ea5}
+.hider{background:none;border:none;color:#4b566a;font-size:12px;padding:0;margin-top:2px}
+.hider:hover{color:var(--red)}
+.empty{color:var(--dim);text-align:center;padding:40px 10px;border:1px dashed var(--line);border-radius:12px}
+.stats{color:var(--dim);font-size:13px;margin:2px 0 12px}
+
+/* dialog */
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:14px;padding:20px;max-width:640px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid2 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
+.grid2 .wide{grid-column:1/-1}
+.grid2 input,.grid2 select,.grid2 textarea{background:#0d1119;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font:inherit;outline:none;width:100%}
+fieldset.wide{border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+fieldset.wide legend{padding:0 6px}
+fieldset.wide label{flex-direction:row;align-items:center;gap:6px;color:var(--txt)}
+.row{display:flex;gap:8px;align-items:center;margin-top:16px}
+.row .grow{flex:1}
+.legend{color:var(--dim);font-size:12.5px;line-height:1.6;margin-top:26px;border-top:1px solid var(--line);padding-top:14px;max-width:900px}
+.legend b{color:var(--txt)}
+
+@media (max-width:720px){
+  body{padding:12px 12px 84px;-webkit-text-size-adjust:100%}
+  h1{font-size:20px}
+  .sub{font-size:12.5px;margin-bottom:12px}
+  .toolbar{padding:8px}
+  .toolbar-top{gap:6px}
+  .toolbar-top input[type=search]{flex:1 1 100%;min-height:44px}
+  .toolbar select{min-height:44px;flex:1 1 auto}
+  .toolbar .btn{min-height:44px}
+  .toolbar input[type=number]{flex:1 1 45%;width:auto;min-height:44px}
+  .filters{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .filters.expanded{display:flex}
+  .filters-toggle{display:inline-block;margin-left:auto}
+  .tabs{position:sticky;top:0;z-index:8;background:var(--bg);margin:0 -12px 8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .tab{padding:9px 13px;font-size:14px;min-height:40px}
+  .card{grid-template-columns:1fr;gap:10px;border-radius:14px;padding:12px}
+  .model{font-size:15.5px}
+  .note{font-size:13px}
+  .side{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:8px}
+  .price{grid-column:1;grid-row:1;font-size:20px}
+  .date{grid-column:2;grid-row:1;text-align:right;font-size:12px}
+  .trust{grid-column:1/-1;grid-row:2;margin-top:0}
+  .trust .meter{flex:1;width:auto}
+  .open{grid-column:1/-1;grid-row:3;display:flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;font-weight:600;margin-top:2px}
+  .hider{padding:8px 2px;font-size:13px}
+  .grid2{grid-template-columns:1fr}
+  dialog{max-height:92vh;padding:16px}
+  .legend{font-size:12.5px}
+  .to-top{display:flex}
+}
+.to-top{position:fixed;right:14px;bottom:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#1b2230;color:var(--txt);font-size:20px;display:none;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.to-top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<h1>Комплектующие с Авито</h1>
+<p class="sub">Один файл, ничего устанавливать не нужно. Данные — на <b>10 декабря 2026</b>. <span id="checkInfo"></span> Цены без комиссии Авито Доставки.</p>
+
+<div class="toolbar">
+  <div class="toolbar-top">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Поиск: модель, продавец, заметка…">
+    <select id="sort" title="Сортировка">
+      <option value="trust">Доверие: выше</option>
+      <option value="price-asc">Цена: сначала дешёвые</option>
+      <option value="price-desc">Цена: сначала дорогие</option>
+      <option value="date">Сначала свежие</option>
+      <option value="model">По названию</option>
+    </select>
+    <button class="btn primary" id="addBtn">+ Добавить</button>
+    <button class="btn filters-toggle" id="filtersBtn">Фильтры</button>
+  </div>
+  <div class="filters" id="filters">
+    <label class="chk"><input type="checkbox" id="onlyAg"> Авито Гарантия</label>
+    <label class="chk"><input type="checkbox" id="onlyReliable"> Доверие ≥ 70</label>
+    <label class="chk"><input type="checkbox" id="showHidden"> Скрытые</label>
+    <input id="minPrice" type="number" min="0" placeholder="цена от">
+    <input id="maxPrice" type="number" min="0" placeholder="цена до">
+    <span class="grow" style="flex:1"></span>
+    <button class="btn" id="exportBtn">Экспорт JSON</button>
+    <button class="btn" id="importBtn">Импорт</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="stats" id="stats"></div>
+<main class="list" id="list"></main>
+
+<div class="legend">
+  <b>Как читать.</b><br>
+  <b>Цвет слева:</b> зелёный — можно брать, жёлтый — есть риски (уточнить/проверить), красный — отбраковано (скам, брак, не то в описании), серый — недоступно: снято с публикации, забронировано или нет в наличии (кнопка «Найти замену» откроет поиск).<br>
+  <b>Доверие 0–100</b> — моя оценка: история и отзывы продавца, бейджи, описание, фото, красные флаги. ≥70 — брать можно, 45–69 — с оговорками, &lt;45 — рискованно.<br>
+  <b>AG</b> — «Авито Гарантия» (защита платежа при Доставке), <b>NP</b> — «Надёжный продавец» (история сделок, рейтинг), <b>DP</b> — «Документы проверены» (верификация личности).<br>
+  <b>Фото</b> смотрите по кнопке «Открыть на Авито» — карточка откроется в новой вкладке. У части позиций точная ссылка не сохранилась: кнопка «Поиск на Авито» откроет поиск по названию.<br>
+  <b>Добавление.</b> Кнопка «+ Добавить» — ручное добавление (хранится в браузере). «Экспорт JSON» — выгрузить всё в файл и прислать мне, я впишу новые позиции прямо в программу.
+</div>
+
+<button id="toTop" class="to-top" aria-label="Наверх">↑</button>
+
+<dialog id="dlg">
+<form id="form">
+  <h2>Добавить позицию</h2>
+  <div class="grid2">
+    <label>Категория
+      <select name="cat">
+        <option value="cpu">Процессоры</option>
+        <option value="gpu">Видеокарты</option>
+        <option value="ram">Оперативная память</option>
+        <option value="ssd">Накопители</option>
+        <option value="mb">Материнские платы</option>
+        <option value="psu">Блоки питания</option>
+        <option value="case">Корпуса</option>
+        <option value="cooler">Кулеры</option>
+      </select>
+    </label>
+    <label>Цена, ₽<input name="price" type="number" min="0" required></label>
+    <label class="wide">Модель<input name="model" required placeholder="Gigabyte GTX 1660 Super Gaming OC"></label>
+    <label>Дата объявления<input name="date" placeholder="вчера / 3 дня назад"></label>
+    <label>Продавец<input name="seller" placeholder="Имя из карточки"></label>
+    <label>Рейтинг (0–5)<input name="rating" type="number" step="0.1" min="0" max="5"></label>
+    <label>Отзывов<input name="reviews" type="number" min="0"></label>
+    <label>Доверие 0–100<input name="trust" type="number" min="0" max="100" placeholder="пусто — посчитаю сам"></label>
+    <label>Статус
+      <select name="status">
+        <option value="ok">Ок</option>
+        <option value="warn">Есть риски</option>
+        <option value="dead">Снято / забронировано / нет в наличии</option>
+        <option value="reject">Брак / скам</option>
+      </select>
+    </label>
+    <fieldset class="wide">
+      <legend>Бейджи</legend>
+      <label><input type="checkbox" name="AG"> Авито Гарантия</label>
+      <label><input type="checkbox" name="NP"> Надёжный продавец</label>
+      <label><input type="checkbox" name="DP"> Документы проверены</label>
+    </fieldset>
+    <label class="wide">Ссылка на Авито<input name="url" placeholder="https://www.avito.ru/..."></label>
+    <label class="wide">Заметка<textarea name="note" rows="2" placeholder="состояние по фото, нюансы"></textarea></label>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" id="autoTrust">Оценить доверие</button>
+    <span class="grow"></span>
+    <button type="button" class="btn ghost" id="cancelBtn">Отмена</button>
+    <button type="submit" class="btn primary">Сохранить</button>
+  </div>
+</form>
+</dialog>
+
+<script>
+const CATS = {
+  cpu:{label:'Процессоры'},
+  gpu:{label:'Видеокарты'},
+  ram:{label:'Оперативная память'},
+  ssd:{label:'Накопители'},
+  mb:{label:'Материнские платы'},
+  psu:{label:'Блоки питания'},
+  case:{label:'Корпуса'},
+  cooler:{label:'Кулеры'}
+};
+const BADGE_TITLES = {AG:'Авито Гарантия', NP:'Надёжный продавец', DP:'Документы проверены'};
+const S = q => 'https://www.avito.ru/all/tovary_dlya_kompyutera?q=' + encodeURIComponent(q) + '&d=1';
+
+/* Момент, на который сняты данные и проверены ссылки (10.12.2026, ~12:00 МСК) */
+const CHECK_DATE = new Date('2026-12-10T12:00:00+03:00').getTime();
+const DAY = 86400000;
+function toTs(d){
+  if(!d) return null;
+  const s = String(d).toLowerCase(); let m;
+  if(/только что|сегодня/.test(s)) return CHECK_DATE;
+  if((m=s.match(/(\d+)\s*мин/))) return CHECK_DATE - m[1]*60000;
+  if((m=s.match(/(\d+)\s*час/))) return CHECK_DATE - m[1]*3600000;
+  if(/вчера/.test(s)) return CHECK_DATE - DAY;
+  if((m=s.match(/(\d+)\s*дн/))) return CHECK_DATE - m[1]*DAY;
+  if((m=s.match(/(\d+)\s*дек/))) return new Date(2026,11,+m[1],12).getTime();
+  return null;
+}
+const itemTs = x => x.ts || toTs(x.date) || 0;
+function dateLabel(x){
+  const ts = itemTs(x);
+  if(!ts) return 'дата скрыта';
+  const d = new Date(ts);
+  const day = d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');
+  const mins = Math.max(0, Math.round((Date.now()-ts)/60000));
+  let rel;
+  if(mins < 60) rel = mins <= 1 ? 'только что' : mins + ' мин назад';
+  else if(mins < 1440) rel = Math.round(mins/60) + ' ч назад';
+  else rel = Math.round(mins/1440) + ' дн назад';
+  return day + ' · ' + rel;
+}
+
+const BASE = [
+  /* ---------- ПРОЦЕССОРЫ ---------- */
+  {id:'8456731083',cat:'cpu',model:'Ryzen 5 3600',price:5000,date:'сегодня',seller:'Александр',rating:4.7,reviews:79,badges:['AG','NP','DP'],trust:85,status:'dead',note:'Снято с публикации (проверено 10.12). Замена для сборки A — Чип Дейли 5 980 ₽',url:'https://www.avito.ru/perm/tovary_dlya_kompyutera/amd_ryzen_5_3600_8456731083'},
+  {id:'8640539214',cat:'cpu',model:'Ryzen 5 3600',price:5199,date:'3 дня назад',seller:'Сомни',rating:4.3,reviews:6,badges:['AG'],trust:50,status:'warn',note:'Замена забронированному CPU для сборки B; AG, ножки ровные. Риск: 6 отзывов, рейтинг 4,3',url:'https://www.avito.ru/sankt-peterburg/tovary_dlya_kompyutera/amd_ryzen_5_3600_8640539214'},
+  {id:'8566615264',cat:'cpu',model:'Ryzen 5 3600',price:4000,date:'2 часа назад',seller:'',rating:5.0,reviews:2,badges:[],trust:45,status:'warn',note:'Самое дешёвое живое, но без Авито Гарантии и всего 2 отзыва',url:'https://www.avito.ru/chelyabinsk/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_8566615264'},
+  {id:'8518856490',cat:'cpu',model:'Ryzen 5 3600 (дефект)',price:4500,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:5,status:'reject',note:'Продавец сам пишет: при двухканале не выдаёт картинку — не брать',url:'https://www.avito.ru/sayansk/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_8518856490'},
+  {id:'8442872961',cat:'cpu',model:'Ryzen 5 3600',price:5250,date:'вчера',seller:'ESHAP PC',rating:4.9,reviews:68,badges:['AG'],trust:70,status:'dead',tag:'бронь',note:'Забронировано (проверено 10.12). Замена для сборки B — «Сомни» 5 199 ₽',url:'https://www.avito.ru/bashkortostan_oktyabrskiy/tovary_dlya_kompyutera/protsessor_ryzen_5_3600_8442872961'},
+  {id:'8456072103',cat:'cpu',model:'Ryzen 5 3600',price:4250,date:'вчера',seller:'Пользователь',rating:4.0,reviews:3,badges:['AG'],trust:40,status:'warn',note:'Подозрительно дёшево: рейтинг 4,0 и всего 3 отзыва — проверять особенно внимательно',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_8456072103'},
+  {id:'8613578494',cat:'cpu',model:'Ryzen 5 3600',price:5980,date:'вчера',seller:'Чип Дейли',rating:5.0,reviews:274,badges:['AG','NP','DP'],trust:90,status:'ok',note:'Гарантия 30 дней — замена снятому CPU в сборке A',url:'https://www.avito.ru/magnitogorsk/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_8613578494'},
+  {id:'8613254179',cat:'cpu',model:'Ryzen 5 3600',price:5494,date:'1 час назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:55,status:'warn',note:'Продавец не проверен',url:'https://www.avito.ru/tomsk/tovary_dlya_kompyutera/amd_ryzen_5_3600_8613254179'},
+  {id:'8512591726',cat:'cpu',model:'Ryzen 5 3600',price:5500,date:'',seller:'',rating:0,reviews:0,badges:['AG'],trust:55,status:'warn',note:'Дата скрыта (продвинутое), продавец не проверен',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_8512591726'},
+  {id:'8611056695',cat:'cpu',model:'Ryzen 5 3600',price:4990,date:'вчера',seller:'',rating:5.0,reviews:1,badges:[],trust:35,status:'warn',note:'Всего 1 отзыв',url:'https://www.avito.ru/podolsk/tovary_dlya_kompyutera/protsessor_ryzen_5_3600_8611056695'},
+  {id:'8672843190',cat:'cpu',model:'Ryzen 5 3600',price:6000,date:'5 часов назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:40,status:'warn',note:'Новый продавец',url:'https://www.avito.ru/platonovka/tovary_dlya_kompyutera/protsessor_8672843190'},
+  {id:'8566975475',cat:'cpu',model:'Ryzen 5 3600X',price:6000,date:'вчера',seller:'',rating:0,reviews:0,badges:['AG'],trust:45,status:'warn',note:'3600X, продавец без рейтинга',url:'https://www.avito.ru/rybinsk/tovary_dlya_kompyutera/protsessor_ryzen_5_3600x_8566975475'},
+  {id:'8516047890',cat:'cpu',model:'Ryzen 5 3600',price:6000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:['DP'],trust:50,status:'warn',note:'Документы проверены, отзывов не видно',url:'https://www.avito.ru/orenburg/tovary_dlya_kompyutera/ryzen_5_3600_8516047890'},
+  {id:'8515920561',cat:'cpu',model:'Ryzen 5 3600 OEM',price:6000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'warn',note:'OEM, без кулера',url:'https://www.avito.ru/smolensk/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_oem_8515920561'},
+  {id:'8579580650',cat:'cpu',model:'Ryzen 5 3600',price:6500,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:50,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/protsessor_8579580650'},
+  {id:'8496730961',cat:'cpu',model:'Ryzen 5 3600',price:6593,date:'вчера',seller:'',rating:0,reviews:0,badges:['AG'],trust:45,status:'warn',note:'Дороговато',url:'https://www.avito.ru/novorossiysk/tovary_dlya_kompyutera/ryzen_5_3600_8496730961'},
+  {id:'8613429958',cat:'cpu',model:'Ryzen 5 3600 OEM',price:7000,date:'вчера',seller:'',rating:0,reviews:0,badges:['AG'],trust:50,status:'warn',note:'OEM, цена завышена',url:'https://www.avito.ru/tyumen/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_3600_oem_am4_8613429958'},
+  {id:'8579048513',cat:'cpu',model:'Ryzen 5 5500 / 3600X',price:7000,date:'',seller:'',rating:0,reviews:0,badges:['AG'],trust:50,status:'warn',note:'В заголовке две модели — уточнить, что продаётся',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/protsessor_ryzen_5_5500_3600x_8579048513'},
+  {id:'8444862433',cat:'cpu',model:'Ryzen 5 5600X «дефект»',price:5000,date:'',seller:'',rating:0,reviews:0,badges:['AG','NP','DP'],trust:5,status:'reject',note:'Дефектный — не брать',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/protsessor_amd_ryzen_5_5600x_defekt_8444862433'},
+
+  /* ---------- ОПЕРАТИВНАЯ ПАМЯТЬ ---------- */
+  {id:'8541538318',cat:'ram',model:'JGINYUE DDR4 2×8 ГБ 2666',price:7600,date:'вчера',seller:'Нина',rating:5.0,reviews:1564,badges:[],trust:90,status:'ok',note:'Новая, гарантия месяц. Подтвердить наличие 2 комплектов',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_ddr4_16gb_26662x8_jginyue_8541538318'},
+  {id:'8559575765',cat:'ram',model:'Patriot Viper DDR4 2×8 ГБ 2666',price:7875,date:'8 часов назад',seller:'',rating:4.7,reviews:51,badges:['NP'],trust:75,status:'ok',note:'Резерв, если JGINYUE уйдёт',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_patriot_memory_ddr4_28_8559575765'},
+  {id:'8559338640',cat:'ram',model:'Micron DDR4 2×8 ГБ 2133 (новая)',price:6000,date:'вчера',seller:'Евгений',rating:5.0,reviews:82,badges:['NP'],trust:70,status:'dead',note:'Снято с публикации (проверено 10.12)',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_ddr_4_micron_16_gb_2133_mgts_8559338640'},
+  {id:'8519023412',cat:'ram',model:'HP/Kingston DDR4 1×16 ГБ 3200',price:7500,date:'3 дня назад',seller:'ПроТехника',rating:5.0,reviews:3183,badges:[],trust:80,status:'warn',note:'Один модуль — нет двухканала',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ingston_16gb_ddr4-3200_8519023412'},
+  {id:'8586000472',cat:'ram',model:'Qiyida DDR4 3200 16 ГБ',price:5600,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'warn',note:'Уточнить, 2×8 или 1×16; бренд ноунейм',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_qiyida_ddr4_3200_8586000472'},
+  {id:'8609981764',cat:'ram',model:'KingSpec DDR4 2×8 ГБ 3200',price:6500,date:'вчера',seller:'',rating:5.0,reviews:2,badges:[],trust:35,status:'dead',tag:'бронь',note:'Забронировано (проверено 10.12)',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_ddr4_16gb_3200_kingspec_8609981764'},
+  {id:'8569561596',cat:'ram',model:'Crucial DDR4 1×16 ГБ 2400',price:7000,date:'вчера',seller:'',rating:0,reviews:0,badges:['DP'],trust:50,status:'warn',note:'Один модуль, 2400',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ddr4_16_gb_2400_crucial_8569561596'},
+  {id:'8443190057',cat:'ram',model:'Kingston DDR4 2×8 ГБ 3200',price:7990,date:'вчера',seller:'',rating:5.0,reviews:4,badges:[],trust:40,status:'warn',note:'4 отзыва',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/kingston_ddr4_16gb_3200_mhz_8443190057'},
+  {id:'8610286282',cat:'ram',model:'Crucial DDR4 2×8 ГБ 2400',price:7990,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:45,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_crucial_ddr4_16_gb_2x8_2400_8610286282'},
+  {id:'8617652168',cat:'ram',model:'Adata XPG D35 16 ГБ 3200',price:8000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:45,status:'dead',tag:'бронь',note:'Забронировано (проверено 10.12)',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/adata_xpg_gammix_d35_16gb_ddr4-3200_8617652168'},
+  {id:'8587359324',cat:'ram',model:'Kingbank DDR4 2×8 ГБ 3200',price:8000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:['DP'],trust:50,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/kingbank_silver_ddr4_3200_mgts_28_gb_8587359324'},
+  {id:'8566663029',cat:'ram',model:'Adata DDR4 16 ГБ 3200',price:8500,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_ddr4_16gb_3200_adata_8566663029'},
+  {id:'8566556765',cat:'ram',model:'Silicon Power DDR4 16 ГБ 3200',price:8990,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'warn',note:'Дорого',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/operativnaya_pamyat_ddr4_16_gb_3200_silicon_power_8566556765'},
+
+  /* ---------- ВИДЕОКАРТЫ ---------- */
+  {id:'8559143450',cat:'gpu',model:'Gigabyte GTX 1660 Super Gaming OC',price:14500,date:'3 часа назад',seller:'',rating:4.8,reviews:36,badges:['AG'],trust:88,status:'ok',note:'Фото чистые: вентиляторы/бэкплейт без следов, лёгкая пыль',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_gtx_1660_super_8559143450'},
+  {id:'8587596768',cat:'gpu',model:'Palit GTX 1660 Super (5 шт.)',price:14499,date:'3 часа назад',seller:'',rating:4.9,reviews:12,badges:['AG'],trust:80,status:'ok',note:'Фото партии — конкретная карта может отличаться',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarty_1660s_8587596768'},
+  {id:'8559101074',cat:'gpu',model:'PowerColor RX 5600 XT ITX',price:14499,date:'8 дек.',seller:'Proto PC',rating:5.0,reviews:162,badges:['AG','NP'],trust:90,status:'ok',note:'Перепаста, FurMark, 2 BIOS — сильнейший продавец',url:'https://www.avito.ru/orenburg/tovary_dlya_kompyutera/rx_5600xt_itx_8559101074'},
+  {id:'8510711523',cat:'gpu',model:'GTX 1070 Ti 8 ГБ',price:13500,date:'вчера',seller:'',rating:0,reviews:0,badges:[],trust:25,status:'dead',tag:'бронь',note:'Забронировано (проверено 10.12) — недоступно',url:'https://www.avito.ru/bor/tovary_dlya_kompyutera/videokarta_gtx_1070_ti_8gb_8510711523'},
+  {id:'8579356671',cat:'gpu',model:'GTX 1070 8 ГБ',price:12500,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'warn',note:'«Не вкручивается 1 болт» крепления',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/gtx_1070_8579356671'},
+  {id:'8672983823',cat:'gpu',model:'GTX 1070 8 ГБ',price:12999,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:50,status:'warn',note:'Дешевле, но старее и медленнее 1660 Super',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_nvidia_geforce_gtx_1070_8_gb_8672983823'},
+  {id:'8460742827',cat:'gpu',model:'GTX 1070 Palit Jetstream',price:14990,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:['AG'],trust:50,status:'warn',note:'За эти деньги лучше 1660 Super',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/gtx_1070_8gb_palit_jetstream_8460742827'},
+  {id:'8532856553',cat:'gpu',model:'ASUS GTX 1070 8 ГБ',price:14000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:['AG','DP'],trust:55,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_asus_1070_8_gb_8532856553'},
+  {id:'8210560925',cat:'gpu',model:'KFA2 GTX 1660 Super',price:14500,date:'',seller:'',rating:0,reviews:0,badges:[],trust:45,status:'warn',note:'Продавец не проверен',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_gtx_1660_super_kfa_2_8210560925'},
+  {id:'8616861029',cat:'gpu',model:'RX 5600 XT',price:16990,date:'вчера',seller:'',rating:0,reviews:0,badges:['AG','NP','DP'],trust:65,status:'warn',note:'Хорошие бейджи, но дорого',url:'https://www.avito.ru/krasnodar/tovary_dlya_kompyutera/videokarta_amd_radeon_rx5600xt_8616861029'},
+  {id:'8519412407',cat:'gpu',model:'RX 5600 XT',price:17000,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:60,status:'warn',note:'Дорого',url:'https://www.avito.ru/penza/tovary_dlya_kompyutera/rx_5600_xt_8519412407'},
+  {id:'8578769050',cat:'gpu',model:'Palit RTX 3060 12 ГБ',price:13999,date:'',seller:'Пользователь',rating:5.0,reviews:7,badges:['AG'],trust:5,status:'reject',note:'«Проблемные карты», лот брака — не брать',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_rtx_3060_12gb_8578769050'},
+  {id:'8559417773',cat:'gpu',model:'RX 5600 XT',price:14000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:15,status:'reject',note:'Без рейтинга, в характеристиках RX 5700, свист дросселей',url:'https://www.avito.ru/kazan/tovary_dlya_kompyutera/videokarta_rx_5600xt_8559417773'},
+  {id:'8608017167',cat:'gpu',model:'ASUS CMP 40HX (2060 Super)',price:10500,date:'',seller:'',rating:0,reviews:0,badges:['AG','NP','DP'],trust:5,status:'reject',note:'Майнинговая, без видеовыходов',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/asus_cmp_40hx_rtx_2060_super_8608017167'},
+  {id:'8506141390',cat:'gpu',model:'RX 5600 XT Sapphire Pulse',price:15000,date:'вчера',seller:'',rating:0,reviews:0,badges:['AG'],trust:10,status:'reject',note:'Вылетает в играх, потеряла 10 % — не брать',url:'https://www.avito.ru/sankt-peterburg/tovary_dlya_kompyutera/videokarta_rx_5600xt_6gb_8506141390'},
+
+  /* ---------- НАКОПИТЕЛИ ---------- */
+  {id:'8485829740',cat:'ssd',model:'WD Green 480 ГБ SATA',price:3990,date:'7 дней назад',seller:'',rating:5.0,reviews:107,badges:[],trust:85,status:'ok',note:'SMART на фото, малый износ',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_disk_wd_green_480gb_sata_8485829740'},
+  {id:'8506756380',cat:'ssd',model:'WD Green 480 ГБ SATA (2-й лот)',price:3990,date:'7 дней назад',seller:'',rating:5.0,reviews:107,badges:[],trust:85,status:'ok',note:'Тот же продавец — можно взять второй',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_disk_wd_green_480gb_8506756380'},
+  {id:'8527782091',cat:'ssd',model:'Netac N535S 480 ГБ SATA',price:3800,date:'7 дней назад',seller:'',rating:5.0,reviews:25,badges:[],trust:75,status:'ok',note:'Хорошее состояние',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_sata_2.5_480gb_netac_n535s_8527782091'},
+  {id:'8610390824',cat:'ssd',model:'Kingston A400 480 ГБ',price:4800,date:'2 часа назад',seller:'',rating:4.8,reviews:12,badges:[],trust:60,status:'warn',note:'SMART 95 %, 1545 включений',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_kingston_2.5_480gb_8610390824'},
+  {id:'8496780534',cat:'ssd',model:'Kingston A400 480 ГБ',price:4500,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:60,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_2.5_kingston_a400_480gb_8496780534'},
+  {id:'8504470398',cat:'ssd',model:'Crucial BX500 480 ГБ',price:4900,date:'7 дней назад',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:60,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_480gb_crucial_bx500_sata-3_2.5_8504470398'},
+  {id:'8516626526',cat:'ssd',model:'Apacer Panther 512 ГБ',price:4499,date:'вчера',seller:'',rating:0,reviews:0,badges:['DP'],trust:50,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/apacer_panther_512gb_2.5_ssd_8516626526'},
+  {id:'8671609704',cat:'ssd',model:'HP Susano 480 ГБ',price:4800,date:'вчера',seller:'',rating:0,reviews:0,badges:['DP'],trust:45,status:'warn',note:'Продавца не проверял',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_480gb_8671609704'},
+  {id:'8612882260',cat:'ssd',model:'Adata SU650 500 ГБ',price:3600,date:'вчера',seller:'',rating:0,reviews:0,badges:[],trust:50,status:'warn',note:'Дешёво, но продавец не проверен',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/adata_su650_500_8612882260'},
+  {id:'8494105457',cat:'ssd',model:'Colorful SL500 512 ГБ',price:4000,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:[],trust:30,status:'warn',note:'',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_colorful_sl500_512_gb_sata_8494105457'},
+  {id:'8462652461',cat:'ssd',model:'Goldenfir 480 ГБ (новый)',price:4200,date:'',seller:'',rating:0,reviews:0,badges:['DP'],trust:45,status:'warn',note:'Новый, но ноунейм',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/novyy_ssd_2.5_sata_iii_480_gb_8462652461'},
+  {id:'8567084938',cat:'ssd',model:'KingSpec NX-512 512 ГБ NVMe M.2',price:5350,date:'3 дня назад',seller:'',rating:0,reviews:0,badges:['NP'],trust:50,status:'warn',note:'NVMe — нужен M.2 слот',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_kingspec_nx-512_2280_m.2_nvme_512_gb_8567084938'},
+  {id:'8641153206',cat:'ssd',model:'Netac 480 ГБ (новый)',price:5459,date:'',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:55,status:'warn',note:'Новый, дороже б/у',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_netac_480gb_2.5_sata_new_8641153206'},
+  {id:'8587252210',cat:'ssd',model:'Kingston DC500M 480 ГБ (серверный)',price:5500,date:'1 час назад',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:50,status:'warn',note:'Серверный, ресурс большой, но дорого',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_kingston_dc500m_480gb_servernyy_8587252210'},
+  {id:'8533444556',cat:'ssd',model:'Patriot Burst 480 ГБ',price:4000,date:'вчера',seller:'Наталия',rating:4.9,reviews:130,badges:['NP','DP'],trust:20,status:'reject',note:'Нет в наличии',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_patriot_burst_480gb_8533444556'},
+  {id:'8586489210',cat:'ssd',model:'XPG 512 ГБ',price:2967,date:'3 часа назад',seller:'',rating:0,reviews:0,badges:['DP'],trust:15,status:'reject',note:'В описании 256 ГБ — несоответствие',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/zhestkiy_disk_m2_ssd_8586489210'},
+  {id:'8559405621',cat:'ssd',model:'Samsung 860 EVO 250 ГБ',price:2800,date:'вчера',seller:'',rating:0,reviews:0,badges:[],trust:40,status:'reject',note:'250 ГБ — мало для сборки',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/ssd_m.2_2280_samsung_860_evo_250_gb_8559405621'},
+
+  /* ---------- МАТЕРИНСКИЕ ПЛАТЫ ---------- */
+  {id:'8610842459',cat:'mb',model:'ASRock B450M-HDV',price:4990,date:'',seller:'UPGRADE',rating:5.0,reviews:1373,badges:['AG','NP'],trust:85,status:'ok',note:'Из сборки B, огромная история продавца',url:'https://www.avito.ru/kirovskaya_oblast_kirov/tovary_dlya_kompyutera/materinskaya_plata_asrock_b450m_hdv_8610842459'},
+  {id:'8586579513',cat:'mb',model:'Gigabyte B450M DS3H V2',price:4600,date:'сегодня',seller:'',rating:5.0,reviews:9,badges:['AG'],trust:75,status:'ok',note:'Из сборки A, 9 отзывов',url:'https://www.avito.ru/ekaterinburg/tovary_dlya_kompyutera/materinskaya_plata_gigabyte_b450m_ds3h_v2_8586579513'},
+  {id:'8232786593',cat:'mb',model:'A-Trend ASRock AM4 (B450/A520)',price:4200,date:'',seller:'A-Trend',rating:0,reviews:0,badges:['DP'],trust:50,status:'warn',note:'В заголовке «AM4 для Ryzen 5600/3600» — уточнить точную модель и сокет',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/am4_dlya_ryzen_5600_3600_2600_1600_8232786593'},
+
+  /* ---------- БЛОКИ ПИТАНИЯ ---------- */
+  {id:'8613463504',cat:'psu',model:'DeepCool DN650 650 Вт',price:2000,date:'',seller:'',rating:4.9,reviews:4806,badges:['NP'],trust:90,status:'ok',note:'Из сборки A, 4806 отзывов',url:'https://www.avito.ru/moskva_zelenograd/tovary_dlya_kompyutera/blok_pitaniya_650w_dn650_8613463504'},
+  {id:'8497573291',cat:'psu',model:'AeroCool KCAS-650M 650 Вт',price:1500,date:'',seller:'',rating:4.8,reviews:62,badges:['NP'],trust:65,status:'ok',note:'Из сборки B',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/blok_pitaniya_modulnyy_650w_8497573291'},
+
+  /* ---------- КОРПУСА ---------- */
+  {id:'7835774612',cat:'case',model:'Formula CL-3301B TG (Midi-Tower)',price:2700,date:'',seller:'',rating:0,reviews:0,badges:['NP','DP'],trust:70,status:'ok',note:'Из сборки A, реальные фото, чистый',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/korpus_atx_formula_cl-3301b_tg_midi-tower_7835774612'},
+  {id:'8411791411',cat:'case',model:'Crown CMC-SM162 + БП 450 Вт',price:1400,date:'',seller:'',rating:5.0,reviews:224,badges:['NP'],trust:45,status:'warn',note:'Из сборки B, только складские фото; БП 450 Вт слабоват',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/korpus_miditower_crown_cmc-sm162_8411791411'},
+
+  /* ---------- КУЛЕРЫ ---------- */
+  {id:'7984838821',cat:'cooler',model:'AMD Wraith (боксовый)',price:450,date:'',seller:'',rating:5.0,reviews:36,badges:[],trust:65,status:'ok',note:'Остался 1 шт.',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/boksovyy_kuler_amd_am4_7984838821'},
+  {id:'8293281105',cat:'cooler',model:'DeepCool Gammaxx 400 V2',price:1000,date:'',seller:'',rating:5.0,reviews:85,badges:[],trust:75,status:'ok',note:'Вентилятор заменён на тихий 3-pin',url:'https://www.avito.ru/moskva/tovary_dlya_kompyutera/deepcool_gammaxx_400_v2_lga_1200_1700_am4_8293281105'}
+];
+
+const K_EXTRA='avparts_extra_v1', K_HIDDEN='avparts_hidden_v1';
+const state = {tab:'all', q:'', sort:'trust', onlyAg:false, reliable:false, showHidden:false, min:0, max:0};
+
+function loadExtra(){ try{ return JSON.parse(localStorage.getItem(K_EXTRA)||'[]'); }catch(e){ return []; } }
+function loadHidden(){ try{ return new Set(JSON.parse(localStorage.getItem(K_HIDDEN)||'[]')); }catch(e){ return new Set(); } }
+function saveExtra(){ try{ localStorage.setItem(K_EXTRA, JSON.stringify(extra)); }catch(e){} }
+function saveHidden(){ try{ localStorage.setItem(K_HIDDEN, JSON.stringify([...hidden])); }catch(e){} }
+let extra = loadExtra();
+let hidden = loadHidden();
+
+const allItems = () => BASE.concat(extra);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const money = n => (n||0).toLocaleString('ru-RU') + ' ₽';
+
+function age(d){
+  if(!d) return 1e9;
+  d = d.toLowerCase();
+  let m;
+  if(/только что|сегодня/.test(d)) return 0;
+  if((m=d.match(/(\d+)\s*мин/))) return +m[1];
+  if((m=d.match(/(\d+)\s*час/))) return +m[1]*60;
+  if(/вчера/.test(d)) return 1440;
+  if((m=d.match(/(\d+)\s*дн/))) return +m[1]*1440;
+  if((m=d.match(/(\d+)\s*дек/))) return Math.max(0,(10-+m[1]))*1440;
+  return 1e9;
+}
+
+function visible(){
+  let arr = allItems();
+  if(!state.showHidden) arr = arr.filter(x=>!hidden.has(x.id));
+  if(state.tab!=='all') arr = arr.filter(x=>x.cat===state.tab);
+  if(state.onlyAg) arr = arr.filter(x=>(x.badges||[]).includes('AG'));
+  if(state.reliable) arr = arr.filter(x=>x.trust>=70);
+  if(state.min) arr = arr.filter(x=>x.price>=state.min);
+  if(state.max) arr = arr.filter(x=>x.price<=state.max);
+  if(state.q){
+    const q = state.q.toLowerCase();
+    arr = arr.filter(x => [x.model,x.seller,x.note,(CATS[x.cat]||{}).label].join(' ').toLowerCase().includes(q));
+  }
+  const s = state.sort;
+  arr = arr.slice().sort((a,b)=>{
+    const ra = (a.status==='reject'||a.status==='dead') ? 1 : 0, rb = (b.status==='reject'||b.status==='dead') ? 1 : 0;
+    if(ra!==rb) return ra-rb;
+    if(s==='price-asc') return a.price-b.price;
+    if(s==='price-desc') return b.price-a.price;
+    if(s==='date') return itemTs(b)-itemTs(a);
+    if(s==='model') return String(a.model).localeCompare(String(b.model),'ru');
+    return b.trust-a.trust || a.price-b.price;
+  });
+  return arr;
+}
+
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  const arr = allItems().filter(x=>!hidden.has(x.id) || state.showHidden);
+  const tabs = [{k:'all',label:'Все',n:arr.length}]
+    .concat(Object.keys(CATS).map(k=>({k,label:CATS[k].label,n:arr.filter(x=>x.cat===k).length})))
+    .filter(t=>t.k==='all'||t.n>0);
+  el.innerHTML = tabs.map(t=>
+    `<button class="tab${state.tab===t.k?' active':''}" data-tab="${t.k}">${t.label}<span class="cnt">${t.n}</span></button>`
+  ).join('');
+}
+
+function badgesHtml(b){
+  return (b||[]).map(x=>`<span class="badge ${x}" title="${BADGE_TITLES[x]||x}">${x}</span>`).join(' ');
+}
+const plural = n => { const a=Math.abs(n)%100, b=a%10; if(a>10&&a<20) return 'ов'; if(b===1) return ''; if(b>=2&&b<=4) return 'а'; return 'ов'; };
+
+function card(x){
+  const cat = (CATS[x.cat]||{}).label || x.cat;
+  const cls = x.status==='reject' ? 'reject' : x.status==='dead' ? 'dead' : (x.status==='warn' ? 'warn' : 'ok');
+  const tcls = x.trust>=70 ? '' : (x.trust>=45 ? 'mid' : 'low');
+  const sellerBits = [];
+  if(x.seller) sellerBits.push(esc(x.seller));
+  if(x.rating) sellerBits.push(`★ ${String(x.rating).replace('.',',')}`);
+  if(x.reviews) sellerBits.push(`${x.reviews} отзыв${plural(x.reviews)}`);
+  const meta = sellerBits.join(' · ') || 'Продавец не проверен';
+  const hiddenBtn = hidden.has(x.id)
+    ? `<button class="hider" data-restore="${x.id}" title="Вернуть">↺ вернуть</button>`
+    : `<button class="hider" data-hide="${x.id}" title="Скрыть">× скрыть</button>`;
+  const delBtn = x.isUser ? `<button class="hider" data-del="${x.id}" title="Удалить">удалить</button>` : '';
+  const dead = x.status==='dead';
+  const href = dead ? S(x.model.replace(/\s*\(.*?\)\s*/g,' ')) : x.url;
+  const label = dead ? 'Найти замену' : (x.approx ? 'Поиск на Авито' : 'Открыть на Авито');
+  return `<article class="card ${cls}">
+    <div class="card-main">
+      <div><span class="cat">${esc(cat)}</span><span class="model">${esc(x.model)}</span>${dead?`<span class="tag">${esc(x.tag||'снято')}</span>`:''}</div>
+      <div class="meta"><span>${meta}</span> ${badgesHtml(x.badges)}</div>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+      <div>${hiddenBtn} ${delBtn}</div>
+    </div>
+    <div class="side">
+      <div class="price">${money(x.price)}</div>
+      <div class="date" title="${esc(x.date||'')}">${esc(dateLabel(x))}</div>
+      <div class="trust" title="Оценка доверия 0–100">
+        <div class="meter"><i class="${tcls}" style="width:${Math.max(3,Math.min(100,x.trust))}%"></i></div>
+        <b>${x.trust}</b>
+      </div>
+      <a class="open" href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  renderTabs();
+  const arr = visible();
+  const ok = arr.filter(x=>x.status==='ok').length;
+  const dead = arr.filter(x=>x.status==='dead').length;
+  document.getElementById('stats').textContent =
+    `${arr.length} позиций · ${ok} можно брать · ${dead} недоступно · ${arr.filter(x=>x.status==='reject').length} отбраковано`;
+  const days = Math.floor((Date.now()-CHECK_DATE)/DAY);
+  const checked = days <= 0 ? 'сегодня' : days === 1 ? 'вчера' : days + ' дн назад';
+  document.getElementById('checkInfo').textContent =
+    `Проверка наличия: 10.12.2026 (${checked}). Время объявлений пересчитывается при каждом открытии.`;
+  const list = document.getElementById('list');
+  list.innerHTML = arr.length ? arr.map(card).join('') :
+    `<div class="empty">Ничего не найдено. Сбросьте фильтры или добавьте позицию кнопкой «+ Добавить».</div>`;
+}
+
+/* --- события --- */
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('.tab'); if(!b) return;
+  state.tab = b.dataset.tab; render();
+});
+document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value.trim(); render(); });
+document.getElementById('sort').addEventListener('change', e=>{ state.sort = e.target.value; render(); });
+document.getElementById('onlyAg').addEventListener('change', e=>{ state.onlyAg = e.target.checked; render(); });
+document.getElementById('onlyReliable').addEventListener('change', e=>{ state.reliable = e.target.checked; render(); });
+document.getElementById('showHidden').addEventListener('change', e=>{ state.showHidden = e.target.checked; render(); });
+document.getElementById('filtersBtn').addEventListener('click', ()=>{
+  const f = document.getElementById('filters');
+  f.classList.toggle('expanded');
+  document.getElementById('filtersBtn').classList.toggle('active', f.classList.contains('expanded'));
+});
+const toTop = document.getElementById('toTop');
+addEventListener('scroll', ()=>{ toTop.classList.toggle('show', window.scrollY > 600); }, {passive:true});
+toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+document.getElementById('minPrice').addEventListener('input', e=>{ state.min = +e.target.value||0; render(); });
+document.getElementById('maxPrice').addEventListener('input', e=>{ state.max = +e.target.value||0; render(); });
+
+document.getElementById('list').addEventListener('click', e=>{
+  const h = e.target.closest('[data-hide]');
+  if(h){ hidden.add(h.dataset.hide); saveHidden(); render(); return; }
+  const r = e.target.closest('[data-restore]');
+  if(r){ hidden.delete(r.dataset.restore); saveHidden(); render(); return; }
+  const d = e.target.closest('[data-del]');
+  if(d && confirm('Удалить эту позицию?')){
+    extra = extra.filter(x=>x.id!==d.dataset.del);
+    saveExtra(); render();
+  }
+});
+
+/* --- добавление --- */
+const dlg = document.getElementById('dlg');
+const form = document.getElementById('form');
+document.getElementById('addBtn').addEventListener('click', ()=>{
+  form.reset();
+  form.cat.value = state.tab==='all' ? 'cpu' : state.tab;
+  form.trust.value = '';
+  dlg.showModal();
+});
+document.getElementById('cancelBtn').addEventListener('click', ()=>dlg.close());
+
+function suggestTrust(r){
+  let t = 30;
+  if(r.reviews>=100 && r.rating>=4.7) t+=35;
+  else if(r.reviews>=20 && r.rating>=4.4) t+=22;
+  else if(r.reviews>=5) t+=12;
+  else if(r.reviews>=1) t+=6;
+  if(r.AG) t+=12; if(r.NP) t+=10; if(r.DP) t+=5;
+  if(r.status==='reject') t = Math.min(t,15);
+  if(r.status==='warn') t = Math.min(t,55);
+  return Math.max(5,Math.min(95,t));
+}
+document.getElementById('autoTrust').addEventListener('click', ()=>{
+  const f = form;
+  form.trust.value = suggestTrust({
+    rating:+f.rating.value||0, reviews:+f.reviews.value||0,
+    AG:f.AG.checked, NP:f.NP.checked, DP:f.DP.checked, status:f.status.value
+  });
+});
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = form;
+  const badges = ['AG','NP','DP'].filter(b=>f[b].checked);
+  const item = {
+    id:'u'+Date.now(), isUser:true,
+    cat:f.cat.value, model:f.model.value.trim(), price:+f.price.value||0,
+    date:f.date.value.trim(), ts: toTs(f.date.value.trim()), seller:f.seller.value.trim(),
+    rating:+f.rating.value||0, reviews:+f.reviews.value||0,
+    badges, status:f.status.value, note:f.note.value.trim(),
+    url:f.url.value.trim() || S(f.model.value.trim()),
+    approx: !f.url.value.trim(),
+    trust: f.trust.value==='' ? suggestTrust({rating:+f.rating.value||0,reviews:+f.reviews.value||0,AG:f.AG.checked,NP:f.NP.checked,DP:f.DP.checked,status:f.status.value}) : Math.max(0,Math.min(100,+f.trust.value))
+  };
+  extra.push(item); saveExtra(); dlg.close(); render();
+});
+
+/* --- экспорт / импорт --- */
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const data = allItems();
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'avito-parts.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+});
+document.getElementById('importBtn').addEventListener('click', ()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const data = JSON.parse(rd.result);
+      if(!Array.isArray(data)) throw new Error('not array');
+      const known = new Set(allItems().map(x=>x.id));
+      let n = 0;
+      data.forEach(x=>{
+        if(!x || !x.model) return;
+        const id = x.id || ('u'+Date.now()+Math.random().toString(36).slice(2,6));
+        if(known.has(id)) return;
+        known.add(id);
+        extra.push(Object.assign({}, x, {id, isUser:true, trust:+x.trust||50, price:+x.price||0, badges:x.badges||[]}));
+        n++;
+      });
+      saveExtra(); render();
+      alert('Импортировано позиций: ' + n);
+    }catch(err){ alert('Не удалось прочитать JSON: ' + err.message); }
+    e.target.value = '';
+  };
+  rd.readAsText(file);
+});
+
+render();
+</script>
+</body>
+</html>
